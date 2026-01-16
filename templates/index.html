@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+<!--
+  Layout utama halaman Lyrify
+  - Bagian hero: judul dan deskripsi aplikasi
+  - Form pencarian: input query lirik
+  - Hasil pencarian: menampilkan hasil atau pesan error
+  - Footer: informasi copyright
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -30,6 +37,7 @@
   </head>
 
   <body>
+    <!-- Hero Section: Judul dan deskripsi -->
     <div class="container hero-section">
       <h1 class="display-3 fw-bold mb-3 hero-title">
         <i class="bi bi-music-note-beamed me-2"></i>Lyrify
@@ -39,20 +47,20 @@
       </p>
     </div>
 
+    <!-- Form Pencarian -->
     <div class="container main-content">
       <div class="search-container mb-4">
         <form method="POST" action="/">
           <div class="glass-card search-input-group">
-            <span class="ps-3 text-white"
-              ><i class="bi bi-search fs-5"></i
-            ></span>
+            <span class="ps-3 text-white">
+              <i class="bi bi-search fs-5"></i>
+            </span>
             <input
               type="text"
               name="query"
               class="form-control form-control-glass"
               placeholder="Type lyrics here..."
               value="{{ query }}"
-              required
               autocomplete="off"
             />
             <button class="btn btn-search-glass" type="submit">Search</button>
@@ -60,9 +68,11 @@
         </form>
       </div>
 
+      <!-- Hasil Pencarian / Error / State -->
       <div class="row justify-content-center">
         <div class="col-lg-8 col-md-10">
           {% if error %}
+          <!-- Pesan error jika ada masalah -->
           <div
             class="alert alert-danger glass-card border-0 text-center text-danger fw-bold shadow-sm mb-4"
             style="border-radius: 15px"
@@ -70,10 +80,10 @@
             <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ error }}
           </div>
           {% endif %} {% if results %}
+          <!-- Daftar hasil pencarian -->
           <h5 class="mb-4 text-white text-center text-md-start top-match-label">
             <i class="bi bi-stars me-2"></i>Top matches found:
           </h5>
-
           {% for item in results %}
           <div class="card result-card border-0" onclick="toggleLyrics(this)">
             <div class="card-body p-4">
@@ -94,7 +104,7 @@
                   </span>
                 </div>
               </div>
-
+              <!-- Preview dan full lyrics -->
               <div class="lyrics-box">
                 <div class="preview-view">
                   <i class="bi bi-quote fs-4 opacity-50"></i>
@@ -109,13 +119,13 @@
                   {{ item.lirik_full | safe }}
                 </div>
               </div>
-
               <div class="click-hint">
                 <i class="bi bi-arrows-expand me-1"></i> Click to Expand
               </div>
             </div>
           </div>
           {% endfor %} {% elif query and not error %}
+          <!-- Jika tidak ada hasil -->
           <div
             class="glass-card p-5 text-center text-white"
             style="border-radius: 25px"
@@ -124,8 +134,8 @@
             <h3 class="fw-bold">No matches found</h3>
             <p class="fs-5 opacity-75">Try different keywords.</p>
           </div>
-
           {% elif not query and not results and not error %}
+          <!-- State idle (belum ada pencarian) -->
           <div class="idle-state-container">
             <i class="bi bi-headphones idle-icon"></i>
             <p class="text-white opacity-75 fs-5 fw-light">
@@ -137,12 +147,13 @@
       </div>
     </div>
 
+    <!-- Footer -->
     <footer class="footer">
       <div class="container">
-        <small
-          >© 2026 <b>Lyrify</b> Project. Created while vibing 🎧. All rights
-          reserved.</small
-        >
+        <small>
+          © 2026 <b>Lyrify</b> Project. Created while vibing 🎧. All rights
+          reserved.
+        </small>
       </div>
     </footer>
 

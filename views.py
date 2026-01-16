@@ -7,8 +7,10 @@ from app import app, df, tfidf_matrix, tfidf_vectorizer, clean_text, load_data
 # --- HELPER: FUZZY HIGHLIGHTER ---
 def get_highlighted_snippet(full_text, query):
     """
-    Mencari posisi teks meskipun user lupa spasi.
+    Fungsi untuk menyorot (highlight) bagian lirik yang cocok dengan query pencarian,
+    meskipun user lupa spasi atau ada typo spasi.
     Contoh: Query "badguy" akan menemukan "bad guy" di lirik.
+    Mengembalikan potongan lirik dengan highlight pada bagian yang cocok.
     """
     # 1. Ambil karakter intinya saja (misal: "badguy")
     raw_query = re.sub(r'[^a-zA-Z0-9]', '', query).lower()
@@ -58,6 +60,12 @@ def get_highlighted_snippet(full_text, query):
 # --- ROUTE UTAMA ---
 @app.route('/', methods=['GET', 'POST'])
 def index():
+    """
+    Route utama aplikasi:
+    - Menangani GET dan POST pada halaman utama ('/')
+    - Jika POST, lakukan pencarian lirik berdasarkan query user
+    - Hasil pencarian dan error akan dikirim ke template index.html
+    """
     global df, tfidf_matrix, tfidf_vectorizer
     
     # Reload data check

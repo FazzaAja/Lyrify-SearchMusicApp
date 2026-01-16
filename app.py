@@ -11,8 +11,10 @@ CSV_FILE = 'songs.csv'
 
 def clean_text(text):
     """
-    Membersihkan teks dengan EKSTRIM: Hapus semua spasi dan simbol.
-    Contoh: "Bad Guy" -> "badguy"
+    Fungsi untuk membersihkan teks secara ekstrim:
+    - Menghapus semua karakter selain huruf dan angka (termasuk spasi dan simbol)
+    - Mengubah ke huruf kecil
+    Contoh: "Bad Guy!" -> "badguy"
     """
     if not isinstance(text, str):
         return ""
@@ -21,6 +23,13 @@ def clean_text(text):
     return text.lower()
 
 def load_data():
+    """
+    Fungsi untuk memuat data lagu dari file CSV.
+    - Mengisi nilai kosong pada kolom lirik, judul, dan artis
+    - Menggabungkan judul, artis, dan lirik menjadi satu string (dengan bobot lebih pada judul dan artis)
+    - Membersihkan teks gabungan untuk keperluan pencarian
+    Return: DataFrame atau None jika gagal
+    """
     if not os.path.exists(CSV_FILE):
         return None
     try:
@@ -28,12 +37,10 @@ def load_data():
         df['lirik'] = df['lirik'].fillna('')
         df['judul'] = df['judul'].fillna('Unknown')
         df['artis'] = df['artis'].fillna('Unknown')
-        
         # Gabungkan data. Spasi antar kata akan hilang saat masuk clean_text, 
         # tapi itu bagus untuk toleransi typo spasi.
         df['combined_text'] = (df['judul']) * 3 + (df['artis']) * 2 + df['lirik']
         df['clean_text'] = df['combined_text'].apply(clean_text)
-        
         return df
     except Exception as e:
         print(f"Error reading CSV: {e}")
